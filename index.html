@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which PGY2 Are You? | Yale Pathology</title>
+<meta name="description" content="13 questions. 7 pathology residents. One true match.">
+<meta property="og:title" content="Which PGY2 Are You?">
+<meta property="og:description" content="13 questions. 7 pathology residents. One true match.">
+<meta property="og:image" content="images/header.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1d1330; --muted:#6b5f7d; --bg:#fff7fa; --card:#ffffff; --line:#eadfe8;
+    --eosin:#e4508c; --hema:#5a2d91; --tri:#2f6fdb; --congo:#e0583a; --pas:#b81b7a; --silver:#3b3a4a; --gold:#f2b632;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.5}
+  img{display:block;max-width:100%}
+  .wrap{max-width:720px;margin:0 auto;padding:0 18px}
+
+  /* progress */
+  .progress{position:sticky;top:0;z-index:20;height:6px;background:#f1e3ec}
+  .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--hema),var(--eosin));transition:width .35s ease}
+
+  /* hero */
+  header.hero{padding:34px 0 10px}
+  .kicker{display:inline-block;background:var(--eosin);color:#fff;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:4px}
+  h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(38px,8vw,62px);line-height:1;margin:14px 0 10px;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--hema)}
+  .dek{font-size:19px;color:var(--muted);margin:0 0 6px}
+  .byline{font-size:14px;color:var(--muted);margin:0 0 18px}
+  .cover{border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(90,45,145,.18)}
+  .cover img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 40%}
+  .start{display:flex;justify-content:center;margin:22px 0 8px}
+
+  .btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:999px;padding:14px 26px;font-size:17px;transition:transform .12s ease, box-shadow .12s ease}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--ink);color:#fff;box-shadow:0 6px 0 var(--hema)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+
+  /* questions */
+  .q{background:var(--card);border-radius:16px;margin:34px 0;box-shadow:0 2px 0 var(--line), 0 8px 24px rgba(29,19,48,.06);overflow:hidden;scroll-margin-top:20px}
+  .q-photo{position:relative}
+  .q-photo img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .q-head{padding:20px 20px 6px;display:flex;gap:14px;align-items:flex-start}
+  .q-num{flex:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;background:var(--hema);color:#fff;border-radius:10px;min-width:46px;height:46px;display:grid;place-items:center;font-size:18px}
+  .q-text{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(22px,4.4vw,28px);line-height:1.15;margin:4px 0 0;letter-spacing:-.01em}
+  .answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 20px 22px}
+  .ans{position:relative;text-align:left;border:0;cursor:pointer;color:#fff;font:inherit;font-weight:700;font-size:16px;line-height:1.3;border-radius:12px;padding:44px 16px 16px;min-height:104px;display:flex;align-items:flex-end;transition:opacity .2s ease, transform .15s ease, filter .2s ease;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+  .ans:hover{transform:translateY(-2px)}
+  .ans:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .ans .check{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;border:2.5px solid rgba(255,255,255,.85);display:grid;place-items:center;font-size:15px;line-height:1}
+  .answered .ans{opacity:.38;filter:saturate(.6)}
+  .answered .ans.on{opacity:1;filter:none;transform:scale(1.02)}
+  .ans.on .check{background:#fff;color:var(--ink);border-color:#fff}
+  .ans.on .check::after{content:"✓";font-weight:800}
+  .c0{background:var(--hema)} .c1{background:var(--eosin)} .c2{background:var(--tri)}
+  .c3{background:var(--congo)} .c4{background:var(--pas)} .c5{background:var(--silver)}
+
+  /* result */
+  #result{display:none;margin:40px 0 30px;scroll-margin-top:20px}
+  #result.show{display:block;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+  .r-card{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgba(90,45,145,.22);border:3px solid var(--ink)}
+  .r-top{background:var(--ink);color:#fff;padding:22px 22px 18px;text-align:center}
+  .r-top small{display:block;text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:13px;color:#f6b8d0}
+  .r-top h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(40px,9vw,64px);line-height:1;margin:6px 0 4px}
+  .r-tag{display:inline-block;margin-top:8px;background:var(--eosin);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+  .r-photos{display:grid;gap:4px;background:var(--ink)}
+  .r-photos.two{grid-template-columns:1fr 1fr}
+  .r-photos img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .r-photos.one img{aspect-ratio:1/1;max-height:560px}
+  .r-body{padding:22px 22px 8px}
+  .r-quip{font-style:italic;color:var(--hema);font-weight:500;margin:0 0 10px}
+  .r-body p{margin:0 0 14px}
+  .matches{padding:4px 22px 22px}
+  .matches h3{font-family:"Bricolage Grotesque",sans-serif;font-size:20px;margin:6px 0 12px}
+  .bar{display:grid;grid-template-columns:70px 1fr 48px;align-items:center;gap:10px;margin:8px 0;font-size:15px;font-weight:700}
+  .bar .track{height:14px;border-radius:99px;background:#f1e7ef;overflow:hidden}
+  .bar .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--hema),var(--eosin));transition:width .9s ease}
+  .bar.top .fill{background:linear-gradient(90deg,var(--eosin),var(--gold))}
+  .bar .pct{text-align:right;color:var(--muted);font-weight:500}
+  .r-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:0 22px 26px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;transition:.25s;z-index:30}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .hint{text-align:center;color:var(--muted);font-size:14px;margin:-12px 0 34px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 40px}
+
+  @media (max-width:520px){
+    body{font-size:16px}
+    .answers{padding:14px 14px 18px;gap:8px}
+    .q-head{padding:16px 14px 4px}
+    .ans{min-height:96px;font-size:15px;padding:42px 12px 14px}
+    .bar{grid-template-columns:62px 1fr 42px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+<main class="wrap">
+  <header class="hero">
+    <span class="kicker">Personality Quiz</span>
+    <h1>Which <em>PGY2</em> Are You?</h1>
+    <p class="dek">13 questions. 7 pathology residents. One true match.</p>
+    <p class="byline">Yale Pathology · PGY2 Edition</p>
+    <div class="cover"><img src="images/header.jpg" alt="The PGY2 pathology residents in white coats"></div>
+    <div class="start"><a class="btn btn-primary" href="#q1">Start the quiz ↓</a></div>
+  </header>
+
+  <section id="quiz" aria-label="Quiz questions"></section>
+  <p class="hint" id="hint">Answer all 13 to get your result.</p>
+
+  <section id="result" aria-live="polite"></section>
+
+  <footer>Made with love (and H&amp;E) by the PGY2s.</footer>
+</main>
+<div class="toast" id="toast">Link copied!</div>
+
+<script>
+const PEOPLE = {
+  Dan: {
+    photos: [["images/dan-1.jpg","50% 30%"],["images/dan-2.jpg","50% 35%"]],
+    tag: "Reed-Sternberg cell: dramatic, iconic, owl-eyed",
+    quip: "H&E: a classic that goes with everything.",
+    blurb: [
+      "When a frozen comes down at 4:55, you're texting the group chat “who's still here 👀” — and somehow that's exactly the morale boost everyone needed. You're the reason the multihead dissolves into laughter mid-signout, and you're already awake when blood bank calls at 3 am, because you don't sleep on call.",
+      "Messy case? Order every stain and IHC, sort it out later. Board prep starts next month (it's been next month for a while), Saturdays are for sleeping until noon, and your future in pathology is a plot twist nobody saw coming. We can't wait."
+    ]
+  },
+  Chiara: {
+    photos: [["images/chiara-1.jpg","50% 25%"],["images/chiara-2.jpg","50% 30%"]],
+    tag: "Signet ring cell: holding it all in, looking put together",
+    quip: "Congo red: you show your true colors under the right light.",
+    blurb: [
+      "You had a feeling about that 4:55 frozen and never actually left. Your signout desk is sticky notes on sticky notes (a to-do list for your to-do list), you take notes on everything at the multihead, and there's a question bank open on your phone in every line.",
+      "You're the group chat's head hype person (“CONGRATS!!! 🎉🎉🎉”), you always know the best restaurant in New Haven, and when a case gets messy you pull in a co-resident to puzzle it out together. Next stop: private practice and a beautifully balanced life."
+    ]
+  },
+  Ian: {
+    photos: [["images/ian-1.jpg","50% 30%"]],
+    tag: "Megakaryocyte: big presence, gives a lot to everyone",
+    quip: "PAS: sweet on the inside.",
+    blurb: [
+      "You sigh deeply at the 4:55 frozen, then do a flawless job. Your grossing station runs on 2000s pop bangers and a protein bar from the bottom of your bag (2023 vintage), and yet your slides are in perfect numerical order.",
+      "You make everyone laugh mid-signout, you answer blood bank on the first ring fully coherent, and you hype the group chat like no one else. Messy case? Straight to the WHO blue book. Saturdays are for sleeping until noon, and your future is teaching the next generation."
+    ]
+  },
+  Emily: {
+    photos: [["images/emily-1.jpg","50% 30%"],["images/emily-2.jpg","50% 30%"]],
+    tag: "PAS: sweet on the inside",
+    quip: "Signet ring cell: holding it all in, looking put together.",
+    blurb: [
+      "You bring homemade baked goods to share on call, so everyone already knows you're sweet on the inside. You'll sigh deeply at a 4:55 frozen, then do a flawless job. Lo-fi beats, a plant, a candle, good lighting: your desk is a whole vibe.",
+      "You take notes on everything, Anki fills every spare moment, and you answer blood bank on the first ring, fully coherent. Saturdays start with sunrise on East Rock. You're also the one asking “wait, what's due Friday?” (relatable). Future: private practice and a great work-life balance."
+    ]
+  },
+  Avery: {
+    photos: [["images/avery-1.jpg","40% 35%"]],
+    tag: "Silver stain: a little extra, but you reveal what others miss",
+    quip: "Plasma cell: hardworking, makes the antibodies, gets no credit.",
+    blurb: [
+      "You had a feeling about that 4:55 frozen and never left. Your desk is organized chaos that only you understand, your call snacks are meal-prepped, labeled, and macro-counted, and on the multihead you're the one who asks the question everyone else was too afraid to ask.",
+      "You keep the group chat on schedule (reminders: sent), even if you have zero memory of the 3 am blood bank call. Saturday is the Yale Art Gallery, then a coffee shop with a book. Board prep? Next month. Your future: teaching the next generation."
+    ]
+  },
+  Ellie: {
+    photos: [["images/ellie-1.jpg","50% 30%"]],
+    tag: "Mast cell: calm until provoked, then everyone knows",
+    quip: "Congo red: you show your true colors under the right light.",
+    blurb: [
+      "You had a feeling about the 4:55 frozen and never left. 2000s pop bangers at the grossing station, whatever's in the break room for dinner, and a plant-and-candle desk that's a whole vibe. You take notes on everything and Anki in every spare moment.",
+      "Saturdays start with sunrise on East Rock. Blood bank at 3 am? You'll handle it, and remember none of it. You're the one asking “wait, what's due Friday?”, and a messy case means grabbing a co-resident to puzzle it out. Future: teaching the next generation."
+    ]
+  },
+  Wenxin: {
+    photos: [["images/wenxin-1.jpg","50% 30%"],["images/wenxin-2.jpg","45% 40%"]],
+    tag: "Trichrome: you keep everything connected",
+    quip: "Mast cell: calm until provoked, then everyone knows.",
+    blurb: [
+      "When a frozen comes down at 4:55, you're already at the cryostat. You live for this. Your grossing soundtrack is a true crime podcast, dinner is whatever's in the break room, and your desk is covered in snacks and stickers.",
+      "You take notes on everything, Anki fills every spare moment, you keep the group chat's schedule, and you're already awake when blood bank calls at 3 am. Faced with a messy case, you stare at it in silence until it speaks to you. Weekends are for finding the best restaurant in town; the future is private practice and a great work-life balance."
+    ]
+  }
+};
+
+// Answers come straight from the PGY2 survey; `who` = residents who picked it.
+const QUESTIONS = [
+  {q:"It's 4:55 pm and a frozen section just came down. You:", img:"images/stock-1.jpg", a:[
+    ["Text the group chat “who's still here 👀”",["Dan"]],
+    ["Already had a feeling and never left.",["Chiara","Avery","Ellie"]],
+    ["Sigh deeply, then do a flawless job.",["Ian","Emily"]],
+    ["Are already at the cryostat. You live for this.",["Wenxin"]]]},
+  {q:"If you were a stain, you'd be:", a:[
+    ["H&E: a classic that goes with everything",["Dan"]],
+    ["Congo red: you show your true colors under the right light",["Chiara","Ellie"]],
+    ["PAS: sweet on the inside",["Ian","Emily"]],
+    ["Silver stain: a little extra, but you reveal what others miss",["Avery"]],
+    ["Trichrome: you keep everything connected",["Wenxin"]]]},
+  {q:"Pick a cell:", a:[
+    ["Reed-Sternberg: dramatic, iconic, owl-eyed",["Dan"]],
+    ["Signet ring cell: holding it all in, looking put together",["Chiara","Emily"]],
+    ["Megakaryocyte: big presence, gives a lot to everyone",["Ian"]],
+    ["Plasma cell: hardworking, makes the antibodies, no credit",["Avery"]],
+    ["Mast cell: calm until provoked, then everyone knows",["Ellie","Wenxin"]]]},
+  {q:"Your grossing station playlist is:", img:"images/stock-2.jpg", a:[
+    ["Silence, broken only by your own narration",["Dan","Chiara"]],
+    ["2000s pop bangers",["Ian","Ellie"]],
+    ["Lo-fi beats, total focus",["Emily","Avery"]],
+    ["A true crime podcast",["Wenxin"]]]},
+  {q:"Your call night snack of choice:", a:[
+    ["Late-night delivery, no regrets",["Dan","Chiara"]],
+    ["A protein bar from the bottom of your bag (2023 vintage)",["Ian"]],
+    ["Homemade baked goods you brought to share",["Emily"]],
+    ["Meal-prepped, labeled, macros counted",["Avery"]],
+    ["Whatever's in the break room",["Ellie","Wenxin"]]]},
+  {q:"Your ideal signout desk looks like:", img:"images/stock-3.jpg", a:[
+    ["A plant, a candle, good lighting: it's a whole vibe",["Dan","Emily","Ellie"]],
+    ["Sticky notes everywhere, a to-do list for your to-do list",["Chiara"]],
+    ["Slides in perfect numerical order",["Ian"]],
+    ["Organized chaos that only you understand",["Avery"]],
+    ["Covered in snacks and stickers",["Wenxin"]]]},
+  {q:"On the multihead scope, you're the one who:", a:[
+    ["Makes everyone laugh mid-signout",["Dan","Ian"]],
+    ["Takes notes on everything",["Chiara","Emily","Ellie","Wenxin"]],
+    ["Asks the question everyone else was too afraid to ask",["Avery"]]]},
+  {q:"Ideal Saturday in New Haven:", img:"images/stock-4.jpg", a:[
+    ["Sleeping until noon, unapologetically",["Dan","Ian"]],
+    ["Finding the best restaurant",["Chiara","Wenxin"]],
+    ["Hiking East Rock at sunrise",["Emily","Ellie"]],
+    ["Yale Art Gallery, then a coffee shop with a book",["Avery"]]]},
+  {q:"Board prep style:", a:[
+    ["“I'll start next month” (said monthly)",["Dan","Ian","Avery"]],
+    ["Question bank on your phone in every line",["Chiara"]],
+    ["Anki in every spare moment",["Emily","Ellie","Wenxin"]]]},
+  {q:"Blood bank call, 3 am, the phone rings. You:", img:"images/stock-6.jpg", a:[
+    ["Were already awake. You don't sleep on call.",["Dan","Wenxin"]],
+    ["Answer on the fifth ring, somehow still coherent",["Chiara"]],
+    ["Answer on the first ring, fully coherent",["Ian","Emily"]],
+    ["Have no memory of the call the next morning",["Avery","Ellie"]]]},
+  {q:"Your role in the residents' group chat:", a:[
+    ["The one who asks “wait, what's due Friday?”",["Dan","Emily","Ellie"]],
+    ["Resident hype person: “CONGRATS!!! 🎉🎉🎉”",["Chiara","Ian"]],
+    ["Schedule keeper and reminder sender",["Avery","Wenxin"]]]},
+  {q:"How you approach a really messy case:", img:"images/stock-5.jpg", a:[
+    ["Order every stain and IHC, then sort it out later",["Dan"]],
+    ["Pull in a co-resident to puzzle it out together",["Chiara","Emily","Avery","Ellie"]],
+    ["Go straight to the WHO blue book",["Ian"]],
+    ["Stare at it in silence until it speaks to you",["Wenxin"]]]},
+  {q:"Your future in pathology is:", a:[
+    ["A surprise career pivot nobody saw coming",["Dan"]],
+    ["Private practice and a great work-life balance",["Chiara","Emily","Wenxin"]],
+    ["Teaching the next generation",["Ian","Avery","Ellie"]]]}
+];
+
+// Rarer answers count more (1/sqrt of how many picked it); per-person weights
+// were calibrated so random answering lands on each resident about equally.
+const WEIGHT = {Dan:.913, Chiara:1.014, Ian:.957, Emily:1.18, Avery:.916, Ellie:1.241, Wenxin:.937};
+const NAMES = Object.keys(PEOPLE);
+const answers = new Array(QUESTIONS.length).fill(null);
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+function render(){
+  const quiz = $("#quiz");
+  quiz.innerHTML = QUESTIONS.map((Q,qi) => `
+    <article class="q" id="q${qi+1}">
+      ${Q.img ? `<div class="q-photo"><img src="${Q.img}" alt="" loading="lazy"></div>` : ""}
+      <div class="q-head"><div class="q-num">${qi+1}</div><h2 class="q-text">${esc(Q.q)}</h2></div>
+      <div class="answers" role="group" aria-label="${esc(Q.q)}">
+        ${Q.a.map((A,ai) => `<button class="ans c${(ai+qi)%6}" data-q="${qi}" data-a="${ai}" aria-pressed="false"><span class="check"></span><span>${esc(A[0])}</span></button>`).join("")}
+      </div>
+    </article>`).join("");
+  quiz.addEventListener("click", e => {
+    const b = e.target.closest(".ans"); if(!b) return;
+    choose(+b.dataset.q, +b.dataset.a);
+  });
+}
+
+function choose(qi, ai){
+  const firstTime = answers[qi] === null;
+  answers[qi] = ai;
+  const box = document.querySelectorAll(".q")[qi].querySelector(".answers");
+  box.classList.add("answered");
+  box.querySelectorAll(".ans").forEach((b,i)=>{ b.classList.toggle("on", i===ai); b.setAttribute("aria-pressed", i===ai); });
+  const done = answers.filter(a=>a!==null).length;
+  $("#bar").style.width = (done/QUESTIONS.length*100)+"%";
+  $("#hint").textContent = done < QUESTIONS.length ? `${QUESTIONS.length-done} to go…` : "";
+  if (done === QUESTIONS.length){ showResult(); return; }
+  if (firstTime){
+    const next = answers.findIndex((a,i)=>a===null && i>qi);
+    const target = next >= 0 ? next : answers.indexOf(null);
+    setTimeout(()=>document.getElementById("q"+(target+1)).scrollIntoView({behavior:"smooth",block:"start"}), 380);
+  }
+}
+
+function scores(choices){
+  const s = Object.fromEntries(NAMES.map(n=>[n,0])), last = {};
+  choices.forEach((ai,qi)=>{
+    if (ai===null) return;
+    const who = QUESTIONS[qi].a[ai][1];
+    who.forEach(n=>{ s[n] += 1/Math.sqrt(who.length); last[n]=qi; });
+  });
+  NAMES.forEach(n=> s[n] *= WEIGHT[n]);
+  return {s,last};
+}
+// Each resident's own answers = their 100% match.
+const MAX = Object.fromEntries(NAMES.map(n=>{
+  const own = QUESTIONS.map(Q=>Q.a.findIndex(A=>A[1].includes(n)));
+  return [n, scores(own).s[n]];
+}));
+
+function showResult(){
+  const {s,last} = scores(answers);
+  const ranked = [...NAMES].sort((a,b)=> (s[b]-s[a]) || ((last[b]??-1)-(last[a]??-1)));
+  const winner = ranked[0], P = PEOPLE[winner];
+  const pct = n => Math.round(100*s[n]/MAX[n]);
+  const r = $("#result");
+  r.innerHTML = `
+    <div class="r-card">
+      <div class="r-top">
+        <small>You got</small>
+        <h2>${winner}!</h2>
+        <span class="r-tag">${esc(P.tag)}</span>
+      </div>
+      <div class="r-photos ${P.photos.length>1?"two":"one"}">
+        ${P.photos.map(([src,pos])=>`<img src="${src}" alt="${winner}" style="object-position:${pos}">`).join("")}
+      </div>
+      <div class="r-body">
+        <p class="r-quip">${esc(P.quip)}</p>
+        ${P.blurb.map(p=>`<p>${esc(p)}</p>`).join("")}
+      </div>
+      <div class="matches">
+        <h3>Your full PGY2 breakdown</h3>
+        ${ranked.map((n,i)=>`<div class="bar${i===0?" top":""}"><span>${n}</span><div class="track"><div class="fill" data-w="${pct(n)}"></div></div><span class="pct">${pct(n)}%</span></div>`).join("")}
+      </div>
+      <div class="r-actions">
+        <button class="btn btn-primary" id="share">Share my result</button>
+        <button class="btn btn-ghost" id="retake">Retake quiz</button>
+      </div>
+    </div>`;
+  r.classList.remove("show"); void r.offsetWidth; r.classList.add("show");
+  setTimeout(()=>r.scrollIntoView({behavior:"smooth",block:"start"}), 300);
+  setTimeout(()=>r.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%"), 700);
+  $("#retake").onclick = retake;
+  $("#share").onclick = () => share(winner);
+}
+
+async function share(name){
+  const url = location.href.split("#")[0];
+  const text = `I got ${name}! Which PGY2 are you?`;
+  if (navigator.share){ try{ await navigator.share({title:"Which PGY2 Are You?", text, url}); return; }catch(e){ if(e.name==="AbortError") return; } }
+  try{ await navigator.clipboard.writeText(`${text} ${url}`); toast("Link copied!"); }
+  catch(e){ toast(url); }
+}
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
+
+function retake(){
+  answers.fill(null);
+  document.querySelectorAll(".answers").forEach(b=>b.classList.remove("answered"));
+  document.querySelectorAll(".ans").forEach(b=>{b.classList.remove("on"); b.setAttribute("aria-pressed","false");});
+  $("#result").classList.remove("show"); $("#result").innerHTML="";
+  $("#bar").style.width="0"; $("#hint").textContent="Answer all 13 to get your result.";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+render();
+</script>
+</body>
+</html>
